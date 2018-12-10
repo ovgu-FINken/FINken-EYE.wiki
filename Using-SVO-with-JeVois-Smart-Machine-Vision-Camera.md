@@ -27,7 +27,7 @@ Current issues:
 
 The following steps are largely based on the build instructions for [Building SVO with ROS on ODROID C0](https://github.com/ovgu-FINken/FINken-EYE/wiki/Building-SVO-with-ROS-on-ODROID-C0) with the difference of using armhf as the desired target architecture.
 
-In order to set the correct flags in the CMake files for ARM processors (e.g., NEON flags), we introduced an environment variable that must be set.
+In order to set the correct flags in the CMake files for ARM processors (e.g., NEON flags), we introduced an environment variable that must be set.   
 Type export ARM_ARCHITECTURE=True in your console before compilation or save it permanently in your .bashrc file
 
 #### Step 1:
