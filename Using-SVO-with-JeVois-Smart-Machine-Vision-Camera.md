@@ -23,6 +23,8 @@ Instructions found in [Building SVO with ROS on ODROID C0](https://github.com/ov
 Current issues:
 * SVO won't build properly in catkin workspace (probably due to ROS not being built for ARM)
 * Sophos library linking issues when building with CMake only (Possible solution: needs to be in different folder)
+
+
 The following steps are largely based on the build instructions for [Building SVO with ROS on ODROID C0](https://github.com/ovgu-FINken/FINken-EYE/wiki/Building-SVO-with-ROS-on-ODROID-C0) with the difference of using armhf as the desired target architecture.
 
 In order to set the correct flags in the CMake files for ARM processors (e.g., NEON flags), we introduced an environment variable that must be set.
