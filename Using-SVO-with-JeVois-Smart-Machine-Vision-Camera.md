@@ -20,11 +20,18 @@ Creating the disk image
 `qemu-img create arm.img 20G`
 
 Download the necessary Debian installation files:   
-`wget http://ftp.debian.org/debian/dists/stretch/main/installer-armhf/current/images/hd-media/vmlinuz`   
-`wget http://ftp.debian.org/debian/dists/stretch/main/installer-armhf/current/images/hd-media/initrd.gz`
+`wget http://ports.ubuntu.com/ubuntu-ports/dists/bionic-updates/main/installer-armhf/current/images/generic/netboot/vmlinuz`   
+`wget http://ports.ubuntu.com/ubuntu-ports/dists/bionic-updates/main/installer-armhf/current/images/generic/netboot/initrd.gz`    
 
 Start your new virtual system   
-`qemu-system-arm -m 4096M -sd arm.img -M virt -kernel vmlinuz -initrd initrd.gz -no-reboot`
+`qemu-system-arm -M virt -m 4096 \
+  -kernel vmlinuz \
+  -initrd initrd.gz \
+  -drive if=none,file=hda.qcow2,format=qcow2,id=hd \
+  -device virtio-blk-device,drive=hd \
+  -netdev user,id=mynet \
+  -device virtio-net-device,netdev=mynet \
+  -nographic -no-reboot \`
 #### Step 1: Setting up ROS for armhf
 At the time writing our only option that won't require building ROS from source is using Ubuntu Bionic as host system.    
 Please follow the [installation instructions](https://wiki.ros.org/melodic/Installation/Ubuntu) featured on the ROS wiki.
