@@ -9,7 +9,7 @@ The camera also offers its very own customized Linux distribution available [her
 ## Building the SVO Library
 ### Building natively on QEMU emulated ARM hardware
 Current issues:
-* 
+* [...]
 #### Step 0: Setting up QEMU for ARM
 One of the following packages needs to be installed in order to use the QEMU virtualization environment:
 * qemu
