@@ -10,6 +10,20 @@ The camera also offers its very own customized Linux distribution available [her
 ### Building natively on QEMU emulated ARM hardware
 Current issues:
 * Not yet tested
+#### Step 0: Setting up QEMU for ARM
+One of the following packages needs to be installed:
+* qemu
+* qemu-kvm
+
+Creating the disk image
+`qemu-img create arm.img 20G`
+
+Download the necessary Debian installation files:
+`wget http://ftp.debian.org/debian/dists/stretch/main/installer-armhf/current/images/hd-media/vmlinuz`
+`wget http://ftp.debian.org/debian/dists/stretch/main/installer-armhf/current/images/hd-media/initrd.gz`
+
+Start your new virtual system
+`qemu-system-arm -m 4096M -sd arm.img -M virt -kernel vmlinuz -initrd initrd.gz -no-reboot`
 #### Step 1: Setting up ROS for armhf
 At the time writing our only option that won't require building ROS from source is using Ubuntu Bionic as host system.    
 Please follow the [installation instructions](https://wiki.ros.org/melodic/Installation/Ubuntu) featured on the ROS wiki.
