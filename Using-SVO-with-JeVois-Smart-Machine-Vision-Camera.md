@@ -9,22 +9,25 @@ The camera also offers its very own customized Linux distribution available [her
 ## Building the SVO Library
 ### Building natively on QEMU emulated ARM hardware
 Current issues:
-* [...]
+* initrd.img missing after Ubuntu 18.XX installation
+* Unknown kernel panic for Ubuntu 16.04 install medium
+* network adapter bridge wont work in Ubuntu 17.04 installation
 #### Step 0: Setting up QEMU for ARM
 One of the following packages needs to be installed in order to use the QEMU virtualization environment:
 * qemu
 * qemu-kvm
+* libguestfs (optional although very helpful)
 
 
 Creating the disk image   
-`qemu-img create arm.img 20G`
+`qemu-img create hda.img 20G`
 
 Download the necessary Debian installation files:   
-`wget http://ports.ubuntu.com/ubuntu-ports/dists/bionic-updates/main/installer-armhf/current/images/generic/netboot/vmlinuz`   
-`wget http://ports.ubuntu.com/ubuntu-ports/dists/bionic-updates/main/installer-armhf/current/images/generic/netboot/initrd.gz`    
+`wget http://ports.ubuntu.com/ubuntu-ports/dists/bionic-updates/main/installer-armhf/current/images/generic-lpae/netboot/vmlinuz`   
+`wget http://ports.ubuntu.com/ubuntu-ports/dists/bionic-updates/main/installer-armhf/current/images/generic-lpae/netboot/initrd.gz`    
 
 Start your new virtual system   
-`qemu-system-arm -M virt -m 4096 \
+`qemu-system-arm -M virt -m 1024 \
   -kernel vmlinuz \
   -initrd initrd.gz \
   -drive if=none,file=hda.qcow2,format=qcow2,id=hd \
