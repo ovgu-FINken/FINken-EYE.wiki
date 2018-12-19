@@ -6,6 +6,9 @@ The camera also offers its very own customized Linux distribution available [her
 
 [...]
 
+## Current To-Do:
+* Test building ROS from source on Debian Stretch
+* Fix multiple Ubuntu armhf virtualization issues
 ## Building the SVO Library
 ### Building natively on QEMU emulated ARM hardware
 Current issues:
