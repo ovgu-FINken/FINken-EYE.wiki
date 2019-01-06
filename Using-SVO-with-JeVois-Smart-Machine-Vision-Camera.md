@@ -8,7 +8,7 @@ The camera also offers its very own customized Linux distribution available [her
 
 ## Current To-Do:
 * Test building ROS from source on Debian Stretch
-* Fix multiple Ubuntu armhf virtualization issues
+* Fix multiple Ubuntu armhf virtualization issues (aborted for now)
 ## Building the SVO Library
 ### Building natively on QEMU emulated ARM hardware
 Current issues:
@@ -23,11 +23,11 @@ One of the following packages needs to be installed in order to use the QEMU vir
 
 
 Creating the disk image   
-`qemu-img create hda.img 20G`
+`qemu-img create -f qcow2 hda.qcow2 32G`
 
 Download the necessary Debian installation files:   
-`wget http://ports.ubuntu.com/ubuntu-ports/dists/bionic-updates/main/installer-armhf/current/images/generic-lpae/netboot/vmlinuz`   
-`wget http://ports.ubuntu.com/ubuntu-ports/dists/bionic-updates/main/installer-armhf/current/images/generic-lpae/netboot/initrd.gz`    
+`wget http://http.us.debian.org/debian/dists/stretch/main/installer-armhf/current/images/netboot/vmlinuz`   
+`wget http://http.us.debian.org/debian/dists/stretch/main/installer-armhf/current/images/netboot/initrd.gz`    
 
 Start your new virtual system   
 `qemu-system-arm -M virt -m 1024 \
@@ -37,10 +37,41 @@ Start your new virtual system
   -device virtio-blk-device,drive=hd \
   -netdev user,id=mynet \
   -device virtio-net-device,netdev=mynet \
-  -nographic -no-reboot \`
+  -nographic -no-reboot`
+
+Follow the installation instruction just as you would on a normal device until you reach the 'Bootloader could not be installed' warning.
+
+Press continue and select 'Continue without bootloader' on the upcoming navigation panel.
+
+The rest of the installation should go on without further obstacles from this point. QEMU will close itself afterwards.
+
+Extract the built vmlinuz and initrd.img files
+
+`virt-copy-out -a hda.qcow2 /boot/vmlinuz-4.9.0-8-armmp-lpae .`
+`virt-copy-out -a hda.qcow2 /boot/initrd.img-4.9.0-8-armmp-lpae .`
+
+Boot the newly installed system like this
+
+`qemu-system-arm -M virt -m 1024 \
+  -kernel vmlinuz-4.9.0-8-armmp-lpae \
+  -initrd initrd.img-4.9.0-8-armmp-lpae \
+  -append 'root=/dev/vda2' \
+  -drive if=none,file=hda.qcow2,format=qcow2,id=hd \
+  -device virtio-blk-device,drive=hd \
+  -netdev user,id=mynet \
+  -device virtio-net-device,netdev=mynet \
+  -nographic`
+
+
 #### Step 1: Setting up ROS for armhf
 At the time writing our only option that won't require building ROS from source is using Ubuntu Bionic as host system.    
 Please follow the [installation instructions](https://wiki.ros.org/melodic/Installation/Ubuntu) featured on the ROS wiki.
+
+Additional tips:
+* In case `rosdep install` is not able to detect your operating system, please run the command again like this (overwriting the OS identifier)
+`rosdep install --from-paths src --ignore-src --rosdistro melodic -y --os=debian:stretch`
+
+* Since the package `sbcl` has no installation candidate for Debian on armhf architecture, you will have to install it from source via [...]
 
 #### Step 2: Building the required libraries
 Instructions found in [Building SVO with ROS on ODROID C0](https://github.com/ovgu-FINken/FINken-EYE/wiki/Building-SVO-with-ROS-on-ODROID-C0).
