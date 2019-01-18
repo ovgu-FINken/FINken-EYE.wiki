@@ -71,7 +71,10 @@ Additional tips:
 * In case `rosdep install` is not able to detect your operating system, please run the command again like this (overwriting the OS identifier)
 `rosdep install --from-paths src --ignore-src --rosdistro melodic -y --os=debian:stretch`
 
-* Since the package `sbcl` has no installation candidate for Debian on armhf architecture, you will have to install it from source via [...]
+* Since the package `sbcl` has no installation candidate for Debian on armhf architecture, you will have to install the generic linux binaries offered on [sbcl.org](http://www.sbcl.org/platform-table.html).
+Download the current armhf binaries and extract it via 
+`bzip2 -cd sbcl-1.x.xx-armhf-linux-binary.tar.bz2 | tar xvf -`. Install it with
+`./sbcl-1.x.xx-armhf-linux/install.sh.` Run the `rosdep install` command again with the `--skip-keys='sbcl'` option appended. (Tested with sbcl version 1.4.11)
 
 #### Step 2: Building the required libraries
 Instructions found in [Building SVO with ROS on ODROID C0](https://github.com/ovgu-FINken/FINken-EYE/wiki/Building-SVO-with-ROS-on-ODROID-C0).
