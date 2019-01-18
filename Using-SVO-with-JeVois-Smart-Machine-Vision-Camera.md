@@ -79,6 +79,9 @@ Download the current armhf binaries and extract it via
 #### Step 2: Building the required libraries
 Instructions found in [Building SVO with ROS on ODROID C0](https://github.com/ovgu-FINken/FINken-EYE/wiki/Building-SVO-with-ROS-on-ODROID-C0).
 
+Additional tips:
+* If there is still no available installation candidate for `libqglviewer-dev` (referred to as `libqglviewer-qt4-dev` on the wiki) on armhf Stretch, follow the instructions [here](https://unix.stackexchange.com/questions/60555/debian-is-it-possible-safe-to-install-packages-from-an-older-version-of-the-rep) to install a working version from the jessie stable repository.
+
 #### Step 3:
 
 ### Using Cross-Compilation for the Build process
