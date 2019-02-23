@@ -81,8 +81,10 @@ Instructions found in [Building SVO with ROS on ODROID C0](https://github.com/ov
 
 Additional tips:
 * If there is still no available installation candidate for `libqglviewer-dev` (referred to as `libqglviewer-qt4-dev` on the wiki) on armhf Stretch, follow the instructions [here](https://unix.stackexchange.com/questions/60555/debian-is-it-possible-safe-to-install-packages-from-an-older-version-of-the-rep) to install a working version from the jessie stable repository.
+* In case ros commands are unable to parse package manifests, check your installed libtinyxml2 version and install it directly from source ([https://github.com/mikaelarguedas/tinyxml2/tree/4.0.1-patch](https://github.com/mikaelarguedas/tinyxml2/tree/4.0.1-patch)).
 
 #### Step 3:
+
 
 ### Using Cross-Compilation for the Build process
 Current issues:
